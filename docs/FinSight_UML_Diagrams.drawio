@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-09-10" type="device">
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- PAGE 1: USE CASE DIAGRAM                                            -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <diagram id="p1_usecase" name="1. Use Case Diagram">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- TITLE -->
+        <mxCell id="u_title" value="&lt;b&gt;FinSight AI Investment Platform — UML Use Case Diagram&lt;/b&gt;&lt;br&gt;Course: Software Engineering Lab (UCS503P) | Author: Mayank Mahajan" style="text;html=1;fontSize=18;fontFamily=Helvetica;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="350" y="15" width="700" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- SYSTEM BOUNDARY -->
+        <mxCell id="u_sys" value="&lt;b&gt;FinSight AI Investment System Boundary&lt;/b&gt;" style="shape=mxgraph.sysml.package;labelX=220;align=left;spacingLeft=10;html=1;overflow=fill;fontSize=14;fillColor=#f8fafc;strokeColor=#475569;fontColor=#0f172a;whiteSpace=wrap;verticalAlign=top;spacingTop=6;dashed=1;dashPattern=6 6;rounded=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="220" y="70" width="1060" height="1080" as="geometry"/>
+        </mxCell>
+
+        <!-- ACTORS -->
+        <mxCell id="u_act_investor" value="&lt;b&gt;Investor&lt;/b&gt;&lt;br&gt;(End User)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=13;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="50" y="520" width="45" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_act_ai" value="&lt;b&gt;AI Microservice&lt;/b&gt;&lt;br&gt;(FastAPI Python)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#f3e8ff;strokeColor=#9333ea;fontSize=12;fontColor=#581c87;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="320" width="45" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_act_market" value="&lt;b&gt;Market Feed&lt;/b&gt;&lt;br&gt;(STOMP WS)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#cffafe;strokeColor=#0891b2;fontSize=12;fontColor=#164e63;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="720" width="45" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- SUB-PACKAGE 1: AUTH -->
+        <mxCell id="pkg_auth" value="Authentication &amp; Profile" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#1e1b4b;fontSize=11;fontStyle=1;verticalAlign=top;spacingTop=4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="100" width="220" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_login" value="UC-01: Login with JWT &amp; BCrypt" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6366f1;fontSize=11;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="265" y="130" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_me" value="UC-02: Verify Session (/me)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6366f1;fontSize=11;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="265" y="180" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_logout" value="UC-03: User Logout" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6366f1;fontSize=11;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="265" y="230" width="190" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SUB-PACKAGE 2: MARKET DATA -->
+        <mxCell id="pkg_market" value="Market Data &amp; Heatmap" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#06b6d4;fontColor=#083344;fontSize=11;fontStyle=1;verticalAlign=top;spacingTop=4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="100" width="230" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_nifty" value="UC-04: Browse Nifty 50 Quotes" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#06b6d4;fontSize=11;fontColor=#083344;" vertex="1" parent="1">
+          <mxGeometry x="530" y="130" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_stream" value="UC-05: Stream Live 800ms Ticks" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#06b6d4;fontSize=11;fontColor=#083344;" vertex="1" parent="1">
+          <mxGeometry x="530" y="180" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_heatmap" value="UC-06: View Market Heatmap" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#06b6d4;fontSize=11;fontColor=#083344;" vertex="1" parent="1">
+          <mxGeometry x="530" y="230" width="190" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SUB-PACKAGE 3: TRADING -->
+        <mxCell id="pkg_trade" value="Paper Trading Engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#10b981;fontColor=#064e3b;fontSize=11;fontStyle=1;verticalAlign=top;spacingTop=4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="100" width="230" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_buy" value="UC-07: Execute Paper Buy&#xa;(2-Step Confirmation)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;fontSize=11;fontColor=#064e3b;" vertex="1" parent="1">
+          <mxGeometry x="800" y="135" width="190" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_sell" value="UC-08: Execute Paper Sell&#xa;(Position Verification)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;fontSize=11;fontColor=#064e3b;" vertex="1" parent="1">
+          <mxGeometry x="800" y="200" width="190" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- SUB-PACKAGE 4: PORTFOLIO -->
+        <mxCell id="pkg_port" value="Portfolio &amp; Risk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#8b5cf6;fontColor=#3b0764;fontSize=11;fontStyle=1;verticalAlign=top;spacingTop=4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="320" width="220" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_holdings" value="UC-09: View Holdings &amp; PnL" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8b5cf6;fontSize=11;fontColor=#3b0764;" vertex="1" parent="1">
+          <mxGeometry x="265" y="355" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_tx" value="UC-10: Audit Trade History" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8b5cf6;fontSize=11;fontColor=#3b0764;" vertex="1" parent="1">
+          <mxGeometry x="265" y="405" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_alloc" value="UC-11: Sector Diversification" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8b5cf6;fontSize=11;fontColor=#3b0764;" vertex="1" parent="1">
+          <mxGeometry x="265" y="455" width="190" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SUB-PACKAGE 5: WALLET -->
+        <mxCell id="pkg_wallet" value="Virtual Cash Ledger" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;fontColor=#78350f;fontSize=11;fontStyle=1;verticalAlign=top;spacingTop=4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="320" width="230" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_balance" value="UC-12: Check Available Cash" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f59e0b;fontSize=11;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="530" y="355" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_deposit" value="UC-13: Deposit Virtual Funds (+1L)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f59e0b;fontSize=11;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="530" y="405" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_reset" value="UC-14: Reset Cash to ₹10,00,000" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f59e0b;fontSize=11;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="530" y="455" width="190" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SUB-PACKAGE 6: WATCHLIST -->
+        <mxCell id="pkg_watch" value="Watchlist Hub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;fontColor=#0c4a6e;fontSize=11;fontStyle=1;verticalAlign=top;spacingTop=4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="320" width="230" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_create_wl" value="UC-15: Create Named Watchlist" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;fontSize=11;fontColor=#0c4a6e;" vertex="1" parent="1">
+          <mxGeometry x="800" y="355" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_add_stock" value="UC-16: Search &amp; Add Stock" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;fontSize=11;fontColor=#0c4a6e;" vertex="1" parent="1">
+          <mxGeometry x="800" y="405" width="190" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_del_wl" value="UC-17: Remove Item / Delete Group" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;fontSize=11;fontColor=#0c4a6e;" vertex="1" parent="1">
+          <mxGeometry x="800" y="455" width="190" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SUB-PACKAGE 7: AI INTELLIGENCE -->
+        <mxCell id="pkg_ai" value="Explainable AI Intelligence Lab" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#a855f7;fontColor=#581c87;fontSize=11;fontStyle=1;verticalAlign=top;spacingTop=4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="560" width="490" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_score" value="UC-18: Multi-Factor AI Scoring&#xa;(Fundamentals, Valuation, Momentum, Risk)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a855f7;fontSize=11;fontColor=#581c87;" vertex="1" parent="1">
+          <mxGeometry x="270" y="600" width="220" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_senti" value="UC-19: News Sentiment Lexicon" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a855f7;fontSize=11;fontColor=#581c87;" vertex="1" parent="1">
+          <mxGeometry x="270" y="665" width="220" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_diag" value="UC-20: Portfolio Concentration Diagnostics" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a855f7;fontSize=11;fontColor=#581c87;" vertex="1" parent="1">
+          <mxGeometry x="270" y="720" width="220" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_insights" value="UC-21: View Explainable AI Rationale&#xa;&amp; Recommendation (BUY/HOLD)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a855f7;fontSize=11;fontColor=#581c87;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="650" width="210" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- SUB-PACKAGE 8: ALERTS -->
+        <mxCell id="pkg_alert" value="Real-Time Price Alerts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#f43f5e;fontColor=#881337;fontSize=11;fontStyle=1;verticalAlign=top;spacingTop=4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="560" width="230" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_set_alert" value="UC-22: Create Price Alert (ABOVE/BELOW)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f43f5e;fontSize=11;fontColor=#881337;" vertex="1" parent="1">
+          <mxGeometry x="800" y="605" width="190" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_mon_alert" value="UC-23: Evaluate &amp; Delete Alerts" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f43f5e;fontSize=11;fontColor=#881337;" vertex="1" parent="1">
+          <mxGeometry x="800" y="665" width="190" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- INVESTOR ASSOCIATIONS -->
+        <mxCell id="ue_1" style="endArrow=none;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="u_act_investor" target="uc_login" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_2" style="endArrow=none;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="u_act_investor" target="uc_nifty" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_3" style="endArrow=none;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="u_act_investor" target="uc_buy" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_4" style="endArrow=none;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="u_act_investor" target="uc_sell" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_5" style="endArrow=none;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="u_act_investor" target="uc_holdings" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_6" style="endArrow=none;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="u_act_investor" target="uc_balance" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_7" style="endArrow=none;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="u_act_investor" target="uc_create_wl" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_8" style="endArrow=none;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="u_act_investor" target="uc_insights" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_9" style="endArrow=none;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="u_act_investor" target="uc_set_alert" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- AI ASSOCIATIONS -->
+        <mxCell id="ue_ai1" style="endArrow=none;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="u_act_ai" target="uc_score" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_ai2" style="endArrow=none;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="u_act_ai" target="uc_senti" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_ai3" style="endArrow=none;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="u_act_ai" target="uc_diag" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- MARKET FEED ASSOCIATIONS -->
+        <mxCell id="ue_mf1" style="endArrow=none;strokeColor=#0891b2;strokeWidth=1.5;" edge="1" source="u_act_market" target="uc_stream" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_mf2" style="endArrow=none;strokeColor=#0891b2;strokeWidth=1.5;dashed=1;" edge="1" source="u_act_market" target="uc_heatmap" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ue_mf3" style="endArrow=none;strokeColor=#0891b2;strokeWidth=1.5;dashed=1;" edge="1" source="u_act_market" target="uc_mon_alert" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- INCLUDES & EXTENDS -->
+        <mxCell id="u_inc1" value="&lt;i&gt;«include»&lt;/i&gt;" style="endArrow=open;dashed=1;strokeColor=#64748b;strokeWidth=1;fontSize=9;fontColor=#475569;html=1;" edge="1" source="uc_buy" target="uc_balance" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="u_inc2" value="&lt;i&gt;«include»&lt;/i&gt;" style="endArrow=open;dashed=1;strokeColor=#64748b;strokeWidth=1;fontSize=9;fontColor=#475569;html=1;" edge="1" source="uc_sell" target="uc_balance" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="u_ext1" value="&lt;i&gt;«extend»&lt;/i&gt;" style="endArrow=open;dashed=1;strokeColor=#e11d48;strokeWidth=1;fontSize=9;fontColor=#9f1239;html=1;" edge="1" source="uc_buy" target="uc_tx" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="u_ext2" value="&lt;i&gt;«extend»&lt;/i&gt;" style="endArrow=open;dashed=1;strokeColor=#e11d48;strokeWidth=1;fontSize=9;fontColor=#9f1239;html=1;" edge="1" source="uc_sell" target="uc_tx" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="u_inc_ai" value="&lt;i&gt;«include»&lt;/i&gt;" style="endArrow=open;dashed=1;strokeColor=#9333ea;strokeWidth=1;fontSize=9;fontColor=#581c87;html=1;" edge="1" source="uc_insights" target="uc_score" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- PAGE 2: CLASS DIAGRAM                                               -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <diagram id="p2_class" name="2. Class Diagram">
+    <mxGraphModel dx="1800" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- TITLE -->
+        <mxCell id="c_title" value="&lt;b&gt;FinSight AI Investment Platform — UML Class Diagram&lt;/b&gt;&lt;br&gt;Course: Software Engineering Lab (UCS503P) | Architecture: Controller-Service-Repository-Model Layering" style="text;html=1;fontSize=18;fontFamily=Helvetica;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="400" y="10" width="800" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- ── CONTROLLERS LAYER ── -->
+        <mxCell id="c_trade_ctrl" value="&lt;b&gt;TradeController&lt;/b&gt;&#xa;«RestController»&#xa;------------------------------------------&#xa;- tradeService: TradeService&#xa;------------------------------------------&#xa;+ buy(req: TradeRequest): ApiResponse&lt;Transaction&gt;&#xa;+ sell(req: TradeRequest): ApiResponse&lt;Transaction&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=60;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="280" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_port_ctrl" value="&lt;b&gt;PortfolioController&lt;/b&gt;&#xa;«RestController»&#xa;------------------------------------------&#xa;- portfolioService: PortfolioService&#xa;- transactions: TransactionRepository&#xa;------------------------------------------&#xa;+ getPortfolio(userId: String): Map&lt;String, Object&gt;&#xa;+ getTransactions(userId: String): List&lt;Transaction&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=60;fillColor=#faf5ff;strokeColor=#8b5cf6;fontColor=#3b0764;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="360" y="80" width="280" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_ai_ctrl" value="&lt;b&gt;AIInsightController&lt;/b&gt;&#xa;«RestController»&#xa;------------------------------------------&#xa;- aiInsightsService: AIInsightsService&#xa;------------------------------------------&#xa;+ getInsights(userId: String): Map&lt;String, Object&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;fillColor=#fdf4ff;strokeColor=#d946ef;fontColor=#701a75;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="680" y="80" width="260" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_auth_ctrl" value="&lt;b&gt;AuthController&lt;/b&gt;&#xa;«RestController»&#xa;------------------------------------------&#xa;- userRepository: UserRepository&#xa;- jwtService: JwtService&#xa;- passwordEncoder: PasswordEncoder&#xa;------------------------------------------&#xa;+ login(body: Map): ResponseEntity&lt;?&gt;&#xa;+ me(principal: Principal): ResponseEntity&lt;?&gt;&#xa;+ logout(): ResponseEntity&lt;?&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=60;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#1e1b4b;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="80" width="280" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- ── SERVICES LAYER ── -->
+        <mxCell id="c_trade_svc" value="&lt;b&gt;TradeService&lt;/b&gt;&#xa;«Service»&#xa;------------------------------------------&#xa;- wallets: WalletRepository&#xa;- holdings: HoldingRepository&#xa;- transactions: TransactionRepository&#xa;- market: MarketDataService&#xa;------------------------------------------&#xa;+ executeBuy(uid: String, sym: String, qty: int): Transaction&#xa;+ executeSell(uid: String, sym: String, qty: int): Transaction&#xa;- getOrCreateWallet(userId: String): Wallet" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=60;fillColor=#f0fdf4;strokeColor=#15803d;fontColor=#14532d;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="310" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_port_svc" value="&lt;b&gt;PortfolioService&lt;/b&gt;&#xa;«Service»&#xa;------------------------------------------&#xa;- holdings: HoldingRepository&#xa;- wallets: WalletRepository&#xa;- market: MarketDataService&#xa;------------------------------------------&#xa;+ summary(userId: String): Map&lt;String, Object&gt;&#xa;- calculateDiversification(count: int, maxAlloc: double): int" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=60;fillColor=#faf5ff;strokeColor=#7c3aed;fontColor=#3b0764;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="270" width="290" height="135" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_ai_svc" value="&lt;b&gt;AIInsightsService&lt;/b&gt;&#xa;«Service»&#xa;------------------------------------------&#xa;- stockRepository: StockRepository&#xa;- aiServiceClient: AiServiceClient&#xa;------------------------------------------&#xa;+ getInsights(userId: String): Map&lt;String, Object&gt;&#xa;- calculateFundamentalScore(s: Stock): int&#xa;- calculateValuationScore(s: Stock): int&#xa;- calculateMomentumScore(s: Stock): int&#xa;- calculateRiskScore(s: Stock): int&#xa;- getRecommendation(score: int): String" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=60;fillColor=#fdf4ff;strokeColor=#c026d3;fontColor=#701a75;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="270" width="270" height="175" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_ai_client" value="&lt;b&gt;AiServiceClient&lt;/b&gt;&#xa;«Circuit Breaker Client»&#xa;------------------------------------------&#xa;- restClient: RestClient&#xa;- available: boolean&#xa;- unavailableSince: long&#xa;------------------------------------------&#xa;+ scoreStock(sym, pe, roe, de, mom, sent): Map&#xa;+ analyzeSentiment(headline: String): Map&#xa;+ healthCheck(): boolean&#xa;- tripCircuit(): void" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=60;fillColor=#fff1f2;strokeColor=#e11d48;fontColor=#881337;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="270" width="280" height="155" as="geometry"/>
+        </mxCell>
+
+        <!-- ── DOMAIN ENTITIES (MODELS) ── -->
+        <mxCell id="c_mod_user" value="&lt;b&gt;User&lt;/b&gt;&#xa;«Entity: app_users»&#xa;------------------------------------------&#xa;- id: Long [PK]&#xa;- username: String [Unique]&#xa;- password: String [BCrypt]&#xa;- displayName: String&#xa;- email: String&#xa;- role: String = 'INVESTOR'&#xa;------------------------------------------&#xa;+ getters / setters / builder" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;fillColor=#f8fafc;strokeColor=#475569;fontColor=#0f172a;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="190" height="160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_mod_wallet" value="&lt;b&gt;Wallet&lt;/b&gt;&#xa;«Entity: wallets»&#xa;------------------------------------------&#xa;- userId: String [PK]&#xa;- balance: BigDecimal = 1000000.00&#xa;------------------------------------------&#xa;+ getters / setters / builder" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;fillColor=#fffbeb;strokeColor=#d97706;fontColor=#78350f;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="270" y="520" width="200" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_mod_holding" value="&lt;b&gt;Holding&lt;/b&gt;&#xa;«Entity: holdings»&#xa;------------------------------------------&#xa;- id: Long [PK]&#xa;- userId: String [FK]&#xa;- symbol: String [FK]&#xa;- quantity: BigDecimal&#xa;- averagePrice: BigDecimal&#xa;------------------------------------------&#xa;+ getters / setters / builder" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#14532d;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="510" y="520" width="190" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_mod_tx" value="&lt;b&gt;Transaction&lt;/b&gt;&#xa;«Entity: transactions»&#xa;------------------------------------------&#xa;- id: Long [PK]&#xa;- userId: String [FK]&#xa;- symbol: String&#xa;- transactionType: String (BUY/SELL)&#xa;- quantity: Integer&#xa;- price: BigDecimal&#xa;- timestamp: LocalDateTime&#xa;------------------------------------------&#xa;+ getters / setters / builder" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#14532d;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="740" y="520" width="210" height="175" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_mod_stock" value="&lt;b&gt;Stock&lt;/b&gt;&#xa;«Entity: stocks»&#xa;------------------------------------------&#xa;- id: Long [PK]&#xa;- symbol: String [Unique]&#xa;- companyName: String&#xa;- sector: String&#xa;- price: BigDecimal&#xa;- changePercent: BigDecimal&#xa;- peRatio: BigDecimal&#xa;- roe: BigDecimal&#xa;- debtToEquity: BigDecimal&#xa;- marketCap: BigDecimal&#xa;- updatedAt: LocalDateTime&#xa;------------------------------------------&#xa;+ getters / setters / builder" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;fillColor=#ecfeff;strokeColor=#0891b2;fontColor=#164e63;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="520" width="200" height="230" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_mod_watchlist" value="&lt;b&gt;WatchlistItem&lt;/b&gt;&#xa;«Entity: watchlists»&#xa;------------------------------------------&#xa;- id: Long [PK]&#xa;- userId: String [FK]&#xa;- symbol: String&#xa;- watchlistName: String = 'Default'&#xa;------------------------------------------&#xa;+ getters / setters / builder" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;fillColor=#f0f9ff;strokeColor=#0284c7;fontColor=#0c4a6e;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="520" width="200" height="135" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c_mod_alert" value="&lt;b&gt;PriceAlert&lt;/b&gt;&#xa;«Entity: price_alerts»&#xa;------------------------------------------&#xa;- id: Long [PK]&#xa;- userId: String [FK]&#xa;- symbol: String&#xa;- targetPrice: BigDecimal&#xa;- direction: String (ABOVE/BELOW)&#xa;- active: boolean&#xa;------------------------------------------&#xa;+ getters / setters / builder" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;fillColor=#fff1f2;strokeColor=#e11d48;fontColor=#881337;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="690" width="200" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- ── RELATIONSHIP CONNECTORS ── -->
+        <!-- Controller -> Service dependencies -->
+        <mxCell id="r_tc_ts" style="endArrow=open;dashed=1;strokeColor=#16a34a;strokeWidth=1.5;" edge="1" source="c_trade_ctrl" target="c_trade_svc" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r_pc_ps" style="endArrow=open;dashed=1;strokeColor=#7c3aed;strokeWidth=1.5;" edge="1" source="c_port_ctrl" target="c_port_svc" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r_ac_as" style="endArrow=open;dashed=1;strokeColor=#c026d3;strokeWidth=1.5;" edge="1" source="c_ai_ctrl" target="c_ai_svc" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r_as_client" style="endArrow=open;dashed=1;strokeColor=#e11d48;strokeWidth=1.5;" edge="1" source="c_ai_svc" target="c_ai_client" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Service -> Model Operations / Associations -->
+        <mxCell id="r_ts_wallet" style="endArrow=open;strokeColor=#475569;strokeWidth=1.5;" edge="1" source="c_trade_svc" target="c_mod_wallet" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r_ts_holding" style="endArrow=open;strokeColor=#475569;strokeWidth=1.5;" edge="1" source="c_trade_svc" target="c_mod_holding" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r_ts_tx" style="endArrow=open;strokeColor=#475569;strokeWidth=1.5;" edge="1" source="c_trade_svc" target="c_mod_tx" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r_as_stock" style="endArrow=open;strokeColor=#475569;strokeWidth=1.5;" edge="1" source="c_ai_svc" target="c_mod_stock" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- User to Wallet (1 to 1 composition) -->
+        <mxCell id="r_u_w" value="1..1" style="endArrow=diamond;endFill=1;strokeColor=#334155;strokeWidth=1.5;fontSize=10;html=1;" edge="1" source="c_mod_user" target="c_mod_wallet" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- User to Holdings (1 to Many) -->
+        <mxCell id="r_u_h" value="1..*" style="endArrow=open;strokeColor=#334155;strokeWidth=1.5;fontSize=10;html=1;" edge="1" source="c_mod_user" target="c_mod_holding" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="140" y="730"/><mxPoint x="600" y="730"/></Array></mxGeometry></mxCell>
+
+        <!-- User to Transactions (1 to Many) -->
+        <mxCell id="r_u_tx" value="1..*" style="endArrow=open;strokeColor=#334155;strokeWidth=1.5;fontSize=10;html=1;" edge="1" source="c_mod_user" target="c_mod_tx" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="140" y="760"/><mxPoint x="840" y="760"/></Array></mxGeometry></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- PAGE 3: ACTIVITY DIAGRAM - PAPER TRADING EXECUTION                  -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <diagram id="p3_act_trade" name="3. Activity - Paper Trading">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- TITLE -->
+        <mxCell id="at_title" value="&lt;b&gt;UML Activity Diagram — Paper Trading Execution Workflow&lt;/b&gt;&lt;br&gt;Atomic Order Processing with Weighted Cost Averaging &amp; 2-Step Confirmation" style="text;html=1;fontSize=16;align=center;fillColor=none;strokeColor=none;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="300" y="15" width="800" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SWIMLANES -->
+        <mxCell id="lane_investor" value="&lt;b&gt;Investor (UI Client)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="340" height="980" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_backend" value="&lt;b&gt;Backend TradeService (Spring Boot)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="60" width="460" height="980" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_db" value="&lt;b&gt;Database (PostgreSQL ACID Ledger)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="840" y="60" width="360" height="980" as="geometry"/>
+        </mxCell>
+
+        <!-- START NODE -->
+        <mxCell id="start_t" value="" style="ellipse;fillColor=#10b981;strokeColor=#059669;" vertex="1" parent="lane_investor">
+          <mxGeometry x="155" y="40" width="30" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_click_trade" value="Click &quot;Trade&quot; button&#xa;on Stock / Watchlist" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=11;" vertex="1" parent="lane_investor">
+          <mxGeometry x="95" y="90" width="150" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_enter_qty" value="Select BUY/SELL&#xa;&amp; enter Quantity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=11;" vertex="1" parent="lane_investor">
+          <mxGeometry x="95" y="160" width="150" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_step1_btn" value="Click &quot;Buy/Sell Stock&quot;&#xa;(Triggers Safeguard)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontSize=11;fontStyle=1;" vertex="1" parent="lane_investor">
+          <mxGeometry x="95" y="230" width="150" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_confirm" value="2-Step Safety Check&#xa;Confirmed?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;fontSize=10;" vertex="1" parent="lane_investor">
+          <mxGeometry x="90" y="300" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_cancel" value="Order Cancelled" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontSize=11;" vertex="1" parent="lane_investor">
+          <mxGeometry x="10" y="375" width="110" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- BACKEND ACTIONS -->
+        <mxCell id="a_jwt_val" value="Validate JWT Token&#xa;&amp; Extract UserId" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6366f1;fontSize=11;" vertex="1" parent="lane_backend">
+          <mxGeometry x="130" y="305" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_fetch_price" value="Fetch Live Market Price&#xa;from Concurrent Cache" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#06b6d4;fontSize=11;" vertex="1" parent="lane_backend">
+          <mxGeometry x="130" y="380" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_type" value="Order Type?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontSize=11;" vertex="1" parent="lane_backend">
+          <mxGeometry x="160" y="455" width="120" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- BUY BRANCH -->
+        <mxCell id="a_chk_funds" value="Verify: Wallet Balance&#xa;&gt;= (Price * Qty)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;fontSize=11;" vertex="1" parent="lane_backend">
+          <mxGeometry x="30" y="535" width="170" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- SELL BRANCH -->
+        <mxCell id="a_chk_holding" value="Verify: Existing Holding&#xa;&gt;= Sell Qty" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f59e0b;fontSize=11;" vertex="1" parent="lane_backend">
+          <mxGeometry x="240" y="535" width="170" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_funds_ok" value="Validation Passed?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;fontSize=10;" vertex="1" parent="lane_backend">
+          <mxGeometry x="150" y="605" width="140" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_err_resp" value="Throw RuntimeException&#xa;&amp; Emit 400 Toast" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontSize=11;" vertex="1" parent="lane_backend">
+          <mxGeometry x="10" y="685" width="150" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_calc_avg" value="Calculate Weighted Average Cost:&#xa;NewAvg = (OldCost + NewCost) / NewQty" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=11;fontStyle=1;" vertex="1" parent="lane_backend">
+          <mxGeometry x="180" y="680" width="240" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- DATABASE ACTIONS -->
+        <mxCell id="a_tx_begin" value="Begin @Transactional Unit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontSize=11;" vertex="1" parent="lane_db">
+          <mxGeometry x="85" y="680" width="190" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_upd_wallet" value="Debit / Credit Virtual Balance&#xa;in `wallets` table" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;fontSize=11;" vertex="1" parent="lane_db">
+          <mxGeometry x="85" y="745" width="190" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_upd_pos" value="Upsert / Reduce Position&#xa;in `holdings` table" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontSize=11;" vertex="1" parent="lane_db">
+          <mxGeometry x="85" y="810" width="190" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_ins_tx" value="Append Immutable Audit Row&#xa;in `transactions` table" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontSize=11;" vertex="1" parent="lane_db">
+          <mxGeometry x="85" y="875" width="190" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_commit" value="Commit Transaction (ACID)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontSize=11;fontStyle=1;" vertex="1" parent="lane_db">
+          <mxGeometry x="85" y="940" width="190" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- SUCCESS RETURN TO UI -->
+        <mxCell id="a_succ_toast" value="Display Green Success Toast&#xa;&amp; Auto-Refresh Portfolio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=11;" vertex="1" parent="lane_investor">
+          <mxGeometry x="75" y="935" width="190" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end_t" value="" style="ellipse;fillColor=#0f172a;strokeColor=#000000;shape=doubleEllipse;" vertex="1" parent="lane_investor">
+          <mxGeometry x="155" y="1000" width="30" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- ACTIVITY FLOW CONNECTORS -->
+        <mxCell id="cf1" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="start_t" target="a_click_trade" parent="lane_investor"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf2" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_click_trade" target="a_enter_qty" parent="lane_investor"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf3" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_enter_qty" target="a_step1_btn" parent="lane_investor"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf4" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_step1_btn" target="d_confirm" parent="lane_investor"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf5_no" value="[Cancel]" style="endArrow=classic;strokeColor=#ef4444;strokeWidth=1.5;fontSize=10;" edge="1" source="d_confirm" target="a_cancel" parent="lane_investor"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Crossing Swimlane -->
+        <mxCell id="cf5_yes" value="[Confirmed / POST /api/trade]" style="endArrow=classic;strokeColor=#16a34a;strokeWidth=1.5;fontSize=10;" edge="1" source="d_confirm" target="a_jwt_val" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf6" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_jwt_val" target="a_fetch_price" parent="lane_backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf7" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_fetch_price" target="d_type" parent="lane_backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf8_b" value="[BUY]" style="endArrow=classic;strokeColor=#10b981;strokeWidth=1.5;fontSize=10;" edge="1" source="d_type" target="a_chk_funds" parent="lane_backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf8_s" value="[SELL]" style="endArrow=classic;strokeColor=#f59e0b;strokeWidth=1.5;fontSize=10;" edge="1" source="d_type" target="a_chk_holding" parent="lane_backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf9_b" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_chk_funds" target="d_funds_ok" parent="lane_backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf9_s" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_chk_holding" target="d_funds_ok" parent="lane_backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="cf10_no" value="[Failed]" style="endArrow=classic;strokeColor=#ef4444;strokeWidth=1.5;fontSize=10;" edge="1" source="d_funds_ok" target="a_err_resp" parent="lane_backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf10_yes" value="[Valid]" style="endArrow=classic;strokeColor=#16a34a;strokeWidth=1.5;fontSize=10;" edge="1" source="d_funds_ok" target="a_calc_avg" parent="lane_backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Backend to DB -->
+        <mxCell id="cf11" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_calc_avg" target="a_tx_begin" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf12" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_tx_begin" target="a_upd_wallet" parent="lane_db"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf13" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_upd_wallet" target="a_upd_pos" parent="lane_db"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf14" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_upd_pos" target="a_ins_tx" parent="lane_db"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="cf15" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_ins_tx" target="a_commit" parent="lane_db"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- DB Commit to UI Toast -->
+        <mxCell id="cf16" value="[200 OK Response]" style="endArrow=classic;strokeColor=#16a34a;strokeWidth=1.5;fontSize=10;" edge="1" source="a_commit" target="a_succ_toast" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="925" y="1010"/><mxPoint x="210" y="1010"/></Array></mxGeometry></mxCell>
+        <mxCell id="cf17" style="endArrow=classic;strokeColor=#64748b;strokeWidth=1.5;" edge="1" source="a_succ_toast" target="end_t" parent="lane_investor"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- PAGE 4: ACTIVITY DIAGRAM - HYBRID AI SCORING & CIRCUIT BREAKER     -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <diagram id="p4_act_ai" name="4. Activity - AI Scoring & Circuit Breaker">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- TITLE -->
+        <mxCell id="ai_title" value="&lt;b&gt;UML Activity Diagram — Explainable Hybrid AI Scoring &amp; Circuit Breaker Engine&lt;/b&gt;&lt;br&gt;70% Java Rule Engine + 30% Python FastAPI Machine Learning with Auto-Fallback" style="text;html=1;fontSize=16;align=center;fillColor=none;strokeColor=none;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="300" y="15" width="850" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- SWIMLANES -->
+        <mxCell id="lane_ai_java" value="&lt;b&gt;Spring Boot AIInsightsService (Java 21)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#c084fc;fontColor=#3b0764;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="460" height="900" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_ai_cb" value="&lt;b&gt;AiServiceClient (Circuit Breaker)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#fda4af;fontColor=#881337;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="60" width="420" height="900" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_ai_py" value="&lt;b&gt;Python FastAPI AI Microservice (:9000)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#67e8f9;fontColor=#164e63;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="940" y="60" width="420" height="900" as="geometry"/>
+        </mxCell>
+
+        <!-- START -->
+        <mxCell id="start_ai" value="" style="ellipse;fillColor=#a855f7;strokeColor=#7e22ce;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="215" y="40" width="30" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_req_insights" value="Receive GET /api/ai/insights&#xa;&amp; Load 50 Stocks from DB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9333ea;fontSize=11;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="140" y="90" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_fork_java" value="" style="line;strokeWidth=4;fillColor=none;strokeColor=#334155;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="50" y="160" width="360" height="10" as="geometry"/>
+        </mxCell>
+
+        <!-- 4 Sub-factor parallel processes in Java -->
+        <mxCell id="a_calc_fund" value="Compute Fundamental Score:&#xa;ROE (&gt;=20%:+25) + D/E (&lt;=0.5:+25)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9333ea;fontSize=10;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="20" y="195" width="190" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_calc_val" value="Compute Valuation Score:&#xa;P/E Ratio Relative to Sector" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9333ea;fontSize=10;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="240" y="195" width="190" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_calc_mom" value="Compute Momentum Score:&#xa;Day % Velocity &amp; Direction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9333ea;fontSize=10;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="20" y="260" width="190" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_calc_risk" value="Compute Risk Score:&#xa;Debt Penalty + Volatility Guard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9333ea;fontSize=10;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="240" y="260" width="190" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_join_java" value="" style="line;strokeWidth=4;fillColor=none;strokeColor=#334155;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="50" y="330" width="360" height="10" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_base_score" value="Aggregate Java Base Score:&#xa;Score = (Fund + Val + Mom + Risk) / 4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#a855f7;fontSize=11;fontStyle=1;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="115" y="360" width="230" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- CIRCUIT BREAKER LANE -->
+        <mxCell id="d_cb_state" value="Circuit Breaker&#xa;State?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;fontSize=11;" vertex="1" parent="lane_ai_cb">
+          <mxGeometry x="140" y="355" width="140" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_trip_fallback" value="Circuit OPEN:&#xa;Skip Python &amp; Use 100% Java" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontSize=11;" vertex="1" parent="lane_ai_cb">
+          <mxGeometry x="20" y="445" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_call_py" value="POST /score&#xa;Payload: PE, ROE, D/E, Momentum" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#e11d48;fontSize=11;" vertex="1" parent="lane_ai_cb">
+          <mxGeometry x="220" y="445" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- PYTHON FASTAPI LANE -->
+        <mxCell id="a_py_infer" value="FastAPI Model Inference:&#xa;Multi-Rule Normalization + Flags" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0891b2;fontSize=11;" vertex="1" parent="lane_ai_py">
+          <mxGeometry x="120" y="445" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_py_resp" value="Return JSON: {score, label, reasons}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cffafe;strokeColor=#0891b2;fontSize=11;" vertex="1" parent="lane_ai_py">
+          <mxGeometry x="120" y="525" width="180" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- HYBRID BLEND -->
+        <mxCell id="d_py_ok" value="HTTP 200 OK?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;fontSize=11;" vertex="1" parent="lane_ai_cb">
+          <mxGeometry x="250" y="520" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_trip_open" value="Trip Circuit Breaker (OPEN)&#xa;Record timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontSize=11;" vertex="1" parent="lane_ai_cb">
+          <mxGeometry x="50" y="595" width="170" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_blend" value="Weighted Hybrid Score Blend:&#xa;Final = (Java * 0.70) + (Python * 0.30)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=11;fontStyle=1;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="110" y="595" width="240" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_classify" value="Classify Recommendation:&#xa;&gt;=80: BUY | &gt;=65: ACCUMULATE | &gt;=50: HOLD&#xa;&gt;=35: WATCH | &lt;35: AVOID" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9333ea;fontSize=11;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="100" y="675" width="260" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_explain" value="Synthesize Explainable AI Summary Text&#xa;&amp; Calculate Overall Market Sentiment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9333ea;fontSize=11;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="100" y="755" width="260" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_dispatch_ai" value="Return Complete 50-Stock Intelligence Payload" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#7e22ce;fontSize=11;fontStyle=1;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="100" y="825" width="260" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end_ai" value="" style="ellipse;fillColor=#0f172a;strokeColor=#000000;shape=doubleEllipse;" vertex="1" parent="lane_ai_java">
+          <mxGeometry x="215" y="885" width="30" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- CONNECTORS -->
+        <mxCell id="ac1" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="start_ai" target="a_req_insights" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac2" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_req_insights" target="a_fork_java" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac3_1" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_fork_java" target="a_calc_fund" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac3_2" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_fork_java" target="a_calc_val" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac3_3" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_fork_java" target="a_calc_mom" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac3_4" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_fork_java" target="a_calc_risk" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ac4_1" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_calc_fund" target="a_join_java" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac4_2" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_calc_val" target="a_join_java" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac4_3" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_calc_mom" target="a_join_java" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac4_4" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_calc_risk" target="a_join_java" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ac5" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_join_java" target="a_base_score" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Base score to circuit breaker -->
+        <mxCell id="ac6" style="endArrow=classic;strokeColor=#e11d48;strokeWidth=1.5;" edge="1" source="a_base_score" target="d_cb_state" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac7_open" value="[OPEN (Tripped)]" style="endArrow=classic;strokeColor=#ef4444;strokeWidth=1.5;fontSize=10;" edge="1" source="d_cb_state" target="a_trip_fallback" parent="lane_ai_cb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac7_closed" value="[CLOSED (Healthy)]" style="endArrow=classic;strokeColor=#16a34a;strokeWidth=1.5;fontSize=10;" edge="1" source="d_cb_state" target="a_call_py" parent="lane_ai_cb"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Call Python -->
+        <mxCell id="ac8" style="endArrow=classic;strokeColor=#0891b2;strokeWidth=1.5;" edge="1" source="a_call_py" target="a_py_infer" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac9" style="endArrow=classic;strokeColor=#0891b2;strokeWidth=1.5;" edge="1" source="a_py_infer" target="a_py_resp" parent="lane_ai_py"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac10" style="endArrow=classic;strokeColor=#0891b2;strokeWidth=1.5;" edge="1" source="a_py_resp" target="d_py_ok" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ac11_fail" value="[Timeout / Err]" style="endArrow=classic;strokeColor=#ef4444;strokeWidth=1.5;fontSize=10;" edge="1" source="d_py_ok" target="a_trip_open" parent="lane_ai_cb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac11_ok" value="[Success]" style="endArrow=classic;strokeColor=#16a34a;strokeWidth=1.5;fontSize=10;" edge="1" source="d_py_ok" target="a_blend" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac11_fallback" style="endArrow=classic;strokeColor=#ef4444;strokeWidth=1.5;" edge="1" source="a_trip_fallback" target="a_classify" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac11_trip_to_c" style="endArrow=classic;strokeColor=#ef4444;strokeWidth=1.5;" edge="1" source="a_trip_open" target="a_classify" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ac12" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_blend" target="a_classify" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac13" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_classify" target="a_explain" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac14" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_explain" target="a_dispatch_ai" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ac15" style="endArrow=classic;strokeColor=#9333ea;strokeWidth=1.5;" edge="1" source="a_dispatch_ai" target="end_ai" parent="lane_ai_java"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+</mxfile>
