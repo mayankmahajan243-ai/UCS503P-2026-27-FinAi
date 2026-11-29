@@ -19,4 +19,4 @@ Implemented stateless JWT authentication with Spring Security and BCrypt passwor
 Upgraded the watchlist into multi-group custom watchlists with instant stock search and quick trade actions. Polished UI styling with dark glassmorphic design system tokens.
 
 ## 8–10 September 2026
-Authored the Software Engineering mid-term report and modeled UML Use Case (with formal scenarios), Class, and Activity diagrams. Packaged all diagrams into the multi-page Draw.io documentation file.
+Designed and modeled the UML diagrams for the project, including the Use Case Diagram (with formal scenarios), Class Diagram, and Activity Diagrams. Packaged all diagrams into the multi-page Draw.io file.
