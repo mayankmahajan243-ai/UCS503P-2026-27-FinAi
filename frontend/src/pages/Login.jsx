@@ -97,7 +97,7 @@ export default function Login() {
             <div className="login-logo-mark">F</div>
             <div>
               <div className="login-logo-name">FinSight</div>
-              <div className="login-logo-sub">AI Wealth Lab</div>
+              <div className="login-logo-sub">Global Market Intelligence</div>
             </div>
           </div>
 

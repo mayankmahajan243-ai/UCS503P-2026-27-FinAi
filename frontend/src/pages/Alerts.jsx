@@ -2,9 +2,10 @@ import React, { useEffect, useState, useCallback } from "react";
 import { getAlerts, createAlert, deleteAlert } from "../api";
 import SectionHeader from "../components/SectionHeader";
 import { toast } from "../components/Toast";
+import { formatINR } from "../utils/marketFormat";
 import { Bell, BellOff, Plus, Trash2, RefreshCw, AlertTriangle, CheckCircle } from "lucide-react";
 
-const fmt = (v) => `₹${Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2})}`;
+const fmt = formatINR;
 
 export default function Alerts({ prices = {}, allStocks = [], userId = "demo-user" }) {
   const [alerts, setAlerts]       = useState([]);
@@ -154,11 +155,11 @@ export default function Alerts({ prices = {}, allStocks = [], userId = "demo-use
                     <div className="alert-progress-bar">
                       <div className="alert-progress-fill" style={{
                         width: `${Math.min(100, (Number(current) / Number(a.targetPrice)) * 100)}%`,
-                        background: triggered ? "#10b981" : "#6366f1"
+                        background: triggered ? "#10b981" : "#2dd4bf"
                       }}/>
                     </div>
                   </div>
-                  <button className="btn-icon-danger" title="Delete alert" onClick={() => handleDelete(a.id)}>
+                  <button className="btn-icon-danger" title="Delete alert" aria-label={`Delete ${a.symbol} alert`} onClick={() => handleDelete(a.id)}>
                     <Trash2 size={16}/>
                   </button>
                 </div>

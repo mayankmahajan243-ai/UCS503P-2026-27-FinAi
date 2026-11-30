@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/trade")
-@CrossOrigin(origins = "http://localhost:5173")
 public class TradeController {
 
     private final TradeService tradeService;

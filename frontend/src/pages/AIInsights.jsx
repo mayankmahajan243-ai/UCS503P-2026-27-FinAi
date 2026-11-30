@@ -335,7 +335,7 @@ export default function AIInsights({ userId = "demo-user" }) {
                     </button>
                 </div>
 
-                <div className="ai-table">
+                <div className="ai-table ai-table-8">
 
                     <div className="ai-table-header">
                         <span>STOCK</span>

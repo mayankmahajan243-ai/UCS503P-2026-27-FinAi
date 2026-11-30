@@ -10,6 +10,7 @@ import SectionHeader from "../components/SectionHeader";
 import { getWallet, getPortfolio, getTransactions } from "../api";
 import api from "../api";
 import { toast } from "../components/Toast";
+import { formatINR } from "../utils/marketFormat";
 
 export default function Profile({ onWalletUpdated }) {
   const { user, logout } = useAuth();
@@ -87,7 +88,7 @@ export default function Profile({ onWalletUpdated }) {
   const currentVal = Number(portfolio?.currentValue ?? 0);
   const netWorth = currentVal + balance;
 
-  const fmt = (v) => `₹${Number(v || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const fmt = formatINR;
 
   return (
     <div className="page profile-page">

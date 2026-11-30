@@ -56,7 +56,7 @@ export default function TradeModal({ stock, mode, livePrice, walletBalance, user
               <div className="trade-modal-stock">{stock?.symbol} · {stock?.companyName}</div>
             </div>
           </div>
-          <button className="modal-close" onClick={onClose}><X size={20}/></button>
+          <button className="modal-close" onClick={onClose} aria-label="Close trade modal"><X size={20}/></button>
         </div>
 
         {result ? (
@@ -76,15 +76,16 @@ export default function TradeModal({ stock, mode, livePrice, walletBalance, user
             <div className="trade-qty-row">
               <span className="trade-label">QUANTITY</span>
               <div className="qty-control">
-                <button onClick={() => setQty(q => Math.max(1, q - 1))}>−</button>
+                <button type="button" aria-label="Decrease quantity" onClick={() => setQty(q => Math.max(1, q - 1))}>−</button>
                 <input
                   ref={inputRef}
                   type="number"
+                  aria-label="Share quantity"
                   min={1}
                   value={qty}
                   onChange={e => setQty(Math.max(1, parseInt(e.target.value) || 1))}
                 />
-                <button onClick={() => setQty(q => q + 1)}>+</button>
+                <button type="button" aria-label="Increase quantity" onClick={() => setQty(q => q + 1)}>+</button>
               </div>
             </div>
 

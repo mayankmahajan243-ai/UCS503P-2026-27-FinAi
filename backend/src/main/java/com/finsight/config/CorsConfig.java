@@ -19,23 +19,27 @@ public class CorsConfig {
     @Value("${app.cors.allowed-origins:}")
     private String extraOrigins;
 
+    public static List<String> resolveAllowedOriginPatterns(String extraOrigins) {
+        List<String> patterns = new java.util.ArrayList<>(List.of(
+                "http://localhost:*",
+                "http://127.0.0.1:*",
+                "https://*.vercel.app"
+        ));
+        if (extraOrigins != null && !extraOrigins.isBlank()) {
+            for (String origin : extraOrigins.split(",")) {
+                String trimmed = origin.trim();
+                if (!trimmed.isEmpty()) {
+                    patterns.add(trimmed);
+                }
+            }
+        }
+        return patterns;
+    }
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-
-        List<String> origins = new java.util.ArrayList<>(List.of(
-                "http://localhost:5173",
-                "http://localhost:5174",
-                "http://127.0.0.1:5173",
-                "http://127.0.0.1:5174"
-        ));
-        if (extraOrigins != null && !extraOrigins.isBlank()) {
-            for (String o : extraOrigins.split(",")) {
-                origins.add(o.trim());
-            }
-        }
-
-        config.setAllowedOrigins(origins);
+        config.setAllowedOriginPatterns(resolveAllowedOriginPatterns(extraOrigins));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(List.of("*"));

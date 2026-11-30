@@ -3,16 +3,11 @@ import { getPortfolio, getTransactions } from "../api";
 import SectionHeader from "../components/SectionHeader";
 import TradeModal from "../components/TradeModal";
 import { toast } from "../components/Toast";
+import { getSectorColor, formatINR } from "../utils/marketFormat";
 import { TrendingUp, TrendingDown, RefreshCw, Clock, ArrowUpCircle, ArrowDownCircle } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
-const SECTOR_COLORS = {
-  "Technology":"#6366f1","Finance":"#0ea5e9","Energy":"#f59e0b",
-  "Consumer Goods":"#10b981","Automotive":"#f43f5e","Healthcare":"#a855f7",
-  "Metals & Mining":"#64748b","Infrastructure":"#0891b2","Telecom":"#84cc16",
-};
-const getColor = (sector) => SECTOR_COLORS[sector] || "#6366f1";
-const fmt = (v) => `₹${Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+const fmt = formatINR;
 
 export default function Portfolio({ prices = {}, walletBal = 1000000, userId = "demo-user", onTradeSuccess }) {
   const [portfolio, setPortfolio] = useState(null);
@@ -66,7 +61,7 @@ export default function Portfolio({ prices = {}, walletBal = 1000000, userId = "
           </b>
         </div>
         <div className="port-stat">
-          <span>VIRTUAL CASH</span><b style={{ color: "#6366f1" }}>{fmt(walletBal)}</b>
+          <span>VIRTUAL CASH</span><b className="accent-teal">{fmt(walletBal)}</b>
         </div>
       </div>
 
@@ -107,7 +102,7 @@ export default function Portfolio({ prices = {}, walletBal = 1000000, userId = "
                       <tr key={h.symbol}>
                         <td>
                           <div className="stock-name-cell">
-                            <div className="stock-avatar small" style={{ background: getColor(h.sector) }}>
+                            <div className="stock-avatar small" style={{ background: getSectorColor(h.sector, 0) }}>
                               {h.symbol.slice(0, 2)}
                             </div>
                             <div><strong>{h.symbol}</strong></div>
@@ -175,9 +170,9 @@ export default function Portfolio({ prices = {}, walletBal = 1000000, userId = "
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie data={allocData} dataKey="value" nameKey="name" innerRadius={65} outerRadius={110} paddingAngle={3}>
-                      {allocData.map((e, i) => <Cell key={i} fill={Object.values(SECTOR_COLORS)[i % 9]}/>)}
+                      {allocData.map((e, i) => <Cell key={i} fill={getSectorColor(e.sector, i)}/>)}
                     </Pie>
-                    <Tooltip formatter={fmt} contentStyle={{ background: "#0d1421", border: "1px solid #1e3a5f", borderRadius: 10 }}/>
+                    <Tooltip formatter={fmt} contentStyle={{ background: "#090d14", border: "1px solid rgba(45, 212, 191, 0.35)", borderRadius: 10, color: "#f1f5f9" }}/>
                     <Legend/>
                   </PieChart>
                 </ResponsiveContainer>

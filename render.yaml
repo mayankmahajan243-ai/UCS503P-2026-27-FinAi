@@ -1,0 +1,47 @@
+databases:
+  - name: finsight-db
+    plan: free
+    databaseName: FinSight
+    user: fintech
+
+services:
+  - type: web
+    name: finsight-ai
+    runtime: docker
+    plan: free
+    rootDir: ai-service
+    healthCheckPath: /health
+
+  - type: web
+    name: finsight-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: finsight-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: finsight-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: finsight-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: finsight-db
+          property: user
+      - key: DB_PASS
+        fromDatabase:
+          name: finsight-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: APP_CORS_ALLOWED_ORIGINS
+        sync: false

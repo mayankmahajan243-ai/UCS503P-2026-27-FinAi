@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { NavLink, Route, Routes, Navigate, Link, useNavigate } from "react-router-dom";
+import { NavLink, Route, Routes, Navigate, Link, useNavigate, useLocation } from "react-router-dom";
 import {
   Bell, BrainCircuit, ChevronLeft, ChevronRight,
   LayoutDashboard, LineChart, Search, Settings,
-  Wallet, X, User, LogOut, TrendingUp, ArrowUpRight
+  Wallet, X, User, LogOut, Menu, AlertTriangle
 } from "lucide-react";
 
 import { useAuth } from "./context/AuthContext";
@@ -11,7 +11,9 @@ import { getStocks, getWallet } from "./api";
 import { ToastContainer, toast } from "./components/Toast";
 import MarketTicker from "./components/MarketTicker";
 import TradeModal from "./components/TradeModal";
+import OpeningGlobeIntro from "./components/OpeningGlobeIntro";
 import useLivePrices from "./hooks/useLivePrices";
+import { formatINR } from "./utils/marketFormat";
 
 import Dashboard  from "./pages/Dashboard";
 import Portfolio  from "./pages/Portfolio";
@@ -30,11 +32,27 @@ const nav = [
   { to: "/profile",   label: "My Profile",   icon: User },
 ];
 
+const INTRO_STORAGE_KEY = "fs_intro_seen";
+
+function shouldPlayOpeningIntro(pathname) {
+  if (pathname !== "/" && pathname !== "/login") return false;
+  try {
+    return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
 export default function App() {
   const { user, token, loading, logout, isLoggedIn } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const [showIntro, setShowIntro] = useState(() => shouldPlayOpeningIntro(location.pathname));
+  const [introRevealed, setIntroRevealed] = useState(() => !shouldPlayOpeningIntro(location.pathname));
 
   const [sidebarOpen,  setSidebarOpen]  = useState(true);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [searchOpen,   setSearchOpen]   = useState(false);
   const [profileOpen,  setProfileOpen]  = useState(false);
   const [searchQuery,  setSearchQuery]  = useState("");
@@ -76,17 +94,46 @@ export default function App() {
     return () => document.removeEventListener("mousedown", h);
   }, []);
 
-  const { prices } = useLivePrices(allStocks);
+  // Close mobile drawer on route change or Escape
+  useEffect(() => {
+    setMobileNavOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setMobileNavOpen(false);
+        setSearchOpen(false);
+        setProfileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const { prices, connected } = useLivePrices(allStocks);
 
   const filteredStocks = allStocks.filter(s => {
     const q = searchQuery.toLowerCase().trim();
     return (s.symbol || "").toLowerCase().includes(q) || (s.companyName || "").toLowerCase().includes(q);
   });
 
-  const formatMoney = (v) => `₹${Number(v || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const formatMoney = formatINR;
 
-  if (loading) return <div className="full-center"><span className="login-spinner lg" /></div>;
-  if (!isLoggedIn) return <Login />;
+  const handleStartExit = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+    } catch {}
+    setIntroRevealed(true);
+  }, []);
+
+  const handleIntroFinish = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+    } catch {}
+    setShowIntro(false);
+    setIntroRevealed(true);
+  }, []);
 
   const greeting = (() => {
     const h = new Date().getHours();
@@ -102,24 +149,30 @@ export default function App() {
     navigate("/login");
   };
 
-  return (
+  let content;
+  if (loading) {
+    content = <div className="full-center"><span className="login-spinner lg" /></div>;
+  } else if (!isLoggedIn) {
+    content = <Login />;
+  } else {
+    content = (
     <div className={`app-shell ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`}>
       <ToastContainer />
 
       {/* ── SIDEBAR ─────────────────────────────── */}
-      <aside className="sidebar">
+      <aside className="sidebar" aria-label="Primary navigation">
         <div className="brand">
           <div className="brand-mark">F</div>
           <div className="brand-text">
             <strong>FinSight</strong>
-            <span>AI Wealth Lab</span>
+            <span>Global Market Intelligence</span>
           </div>
         </div>
 
         <nav className="sidebar-nav">
           {nav.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}>
-              <Icon className="nav-icon" size={20} strokeWidth={1.8} />
+              <Icon className="nav-icon" size={19} strokeWidth={1.8} />
               <span className="nav-label">{label}</span>
             </NavLink>
           ))}
@@ -127,22 +180,65 @@ export default function App() {
 
         <div className="sidebar-bottom">
           <div className="ai-status">
-            <BrainCircuit size={20} strokeWidth={1.8} />
+            <BrainCircuit size={19} strokeWidth={1.8} />
             <div className="nav-label">
               <b>AI Engine</b>
-              <span>Online · v2.0 Live Ticks</span>
+              <span>{connected ? "Online · 800ms Live Feed" : "Online · Engine Active"}</span>
             </div>
           </div>
           <NavLink to="/profile" className="nav-item ghost">
-            <Settings size={20} strokeWidth={1.8} />
+            <Settings size={19} strokeWidth={1.8} />
             <span className="nav-label">Settings & Profile</span>
           </NavLink>
         </div>
       </aside>
 
+      {/* ── MOBILE DRAWER ──────────────────────── */}
+      {mobileNavOpen && (
+        <>
+          <div className="mobile-drawer-backdrop" onClick={() => setMobileNavOpen(false)} />
+          <aside className="mobile-drawer" aria-label="Mobile navigation">
+            <div className="mobile-drawer-head">
+              <div className="brand" style={{ marginBottom: 0 }}>
+                <div className="brand-mark">F</div>
+                <div className="brand-text">
+                  <strong>FinSight</strong>
+                  <span>Global Market Intelligence</span>
+                </div>
+              </div>
+              <button type="button" className="icon-btn" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation menu">
+                <X size={18} />
+              </button>
+            </div>
+            <nav className="sidebar-nav">
+              {nav.map(({ to, label, icon: Icon }) => (
+                <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}>
+                  <Icon className="nav-icon" size={19} strokeWidth={1.8} />
+                  <span>{label}</span>
+                </NavLink>
+              ))}
+            </nav>
+            <div className="sidebar-bottom">
+              <div className="ai-status">
+                <BrainCircuit size={18} />
+                <div>
+                  <b>AI Engine</b>
+                  <span>{connected ? "Online · 800ms Feed" : "Online · Active"}</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </>
+      )}
+
       {/* ── SIDEBAR TOGGLE ───────────────────────── */}
-      <button type="button" className="sidebar-toggle" onClick={() => setSidebarOpen(p => !p)}>
-        {sidebarOpen ? <ChevronLeft size={21} strokeWidth={2.5}/> : <ChevronRight size={21} strokeWidth={2.5}/>}
+      <button
+        type="button"
+        className="sidebar-toggle"
+        onClick={() => setSidebarOpen(p => !p)}
+        aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+      >
+        {sidebarOpen ? <ChevronLeft size={18} strokeWidth={2.3}/> : <ChevronRight size={18} strokeWidth={2.3}/>}
       </button>
 
       {/* ── MAIN ────────────────────────────────── */}
@@ -153,15 +249,25 @@ export default function App() {
 
         {/* ── Topbar ── */}
         <header className="topbar">
-          <div className="topbar-heading">
-            <span className="eyebrow">INVESTMENT INTELLIGENCE PLATFORM</span>
-            <h1>{greeting}, {user?.displayName?.split(" ")[0] ?? "Investor"}.</h1>
+          <div className="topbar-left">
+            <button
+              type="button"
+              className="icon-btn mobile-nav-btn"
+              onClick={() => setMobileNavOpen(true)}
+              aria-label="Open navigation menu"
+            >
+              <Menu size={19} />
+            </button>
+            <div className="topbar-heading">
+              <span className="eyebrow">GLOBAL MARKET INTELLIGENCE</span>
+              <h1>{greeting}, {user?.displayName?.split(" ")[0] ?? "Investor"}.</h1>
+            </div>
           </div>
 
           <div className="top-actions" style={{ position: "relative" }} ref={profileRef}>
             {/* Search */}
-            <button type="button" className="icon-btn" onClick={() => setSearchOpen(true)} title="Search Nifty Stocks">
-              <Search size={19} strokeWidth={2} />
+            <button type="button" className="icon-btn" onClick={() => setSearchOpen(true)} title="Search Nifty Stocks" aria-label="Search Nifty Stocks">
+              <Search size={18} strokeWidth={2} />
             </button>
 
             {/* Virtual Cash Pill in Topbar */}
@@ -293,9 +399,46 @@ export default function App() {
             <Route path="/alerts"    element={<Alerts prices={prices} allStocks={allStocks} userId={userId} />} />
             <Route path="/profile"   element={<Profile onWalletUpdated={refreshWallet} />} />
             <Route path="/login"     element={<Navigate to="/" replace />} />
+            <Route path="*" element={
+              <div className="page">
+                <div className="panel empty-state">
+                  <AlertTriangle size={36} className="accent-amber" />
+                  <h2>Route not found</h2>
+                  <p>The page <code>{location.pathname}</code> does not exist in FinSight.</p>
+                  <Link to="/" className="btn-primary">Return to Dashboard</Link>
+                </div>
+              </div>
+            } />
           </Routes>
         </div>
+
+        <footer className="app-footer">
+          <div className="app-footer-brand">
+            <span className="app-footer-dot" />
+            <span>FINSIGHT · GLOBAL MARKET INTELLIGENCE</span>
+          </div>
+          <span>Paper-trading simulator & multi-factor analytics — educational use only.</span>
+        </footer>
       </main>
     </div>
+    );
+  }
+
+  return (
+    <>
+      {showIntro && (
+        <OpeningGlobeIntro
+          onStartExit={handleStartExit}
+          onFinish={handleIntroFinish}
+        />
+      )}
+      {showIntro ? (
+        <div className={`landing-reveal ${introRevealed ? "is-revealing" : "is-hidden"}`}>
+          {content}
+        </div>
+      ) : (
+        content
+      )}
+    </>
   );
 }

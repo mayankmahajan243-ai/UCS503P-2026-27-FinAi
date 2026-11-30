@@ -5,16 +5,10 @@ import { getAIInsights, getPortfolio } from "../api";
 import StatCard from "../components/StatCard";
 import SectionHeader from "../components/SectionHeader";
 import TradeModal from "../components/TradeModal";
+import { getSectorColor, formatINR } from "../utils/marketFormat";
 import { AreaChart, Area, CartesianGrid, Tooltip, ResponsiveContainer, XAxis, YAxis, PieChart, Pie, Cell } from "recharts";
 
-const SECTOR_COLORS = {
-  "Technology": "#6366f1", "Finance": "#0ea5e9", "Energy": "#f59e0b",
-  "Consumer Goods": "#10b981", "Automotive": "#f43f5e", "Healthcare": "#a855f7",
-  "Metals & Mining": "#64748b", "Infrastructure": "#0891b2", "Telecom": "#84cc16",
-};
-const getColor = (sector) => SECTOR_COLORS[sector] || "#6366f1";
-
-const fmt = (v) => `₹${Number(v || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const fmt = formatINR;
 
 // Range-specific realistic portfolio historical data simulation
 function buildHistory(netWorth, range = "1M") {
@@ -200,15 +194,15 @@ export default function Dashboard({ stocks = [], prices = {}, walletBal = 100000
               <AreaChart data={history} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="portfolioFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#6366f1" stopOpacity={0.38}/>
-                    <stop offset="100%" stopColor="#6366f1" stopOpacity={0}/>
+                    <stop offset="0%" stopColor="#2dd4bf" stopOpacity={0.34}/>
+                    <stop offset="100%" stopColor="#2dd4bf" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.1}/>
-                <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#7896b7" }} axisLine={false} tickLine={false} interval="preserveStartEnd"/>
+                <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.08}/>
+                <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#94a3b8" }} axisLine={false} tickLine={false} interval="preserveStartEnd"/>
                 <YAxis hide domain={['auto', 'auto']}/>
-                <Tooltip formatter={(v) => fmt(v)} contentStyle={{ background: "#080f1e", border: "1px solid #1e3a5f", borderRadius: 10, color: "#fff" }}/>
-                <Area type="monotone" dataKey="value" stroke="#6366f1" strokeWidth={2.5} fill="url(#portfolioFill)"/>
+                <Tooltip formatter={(v) => fmt(v)} contentStyle={{ background: "#090d14", border: "1px solid rgba(45, 212, 191, 0.35)", borderRadius: 10, color: "#f1f5f9" }}/>
+                <Area type="monotone" dataKey="value" stroke="#2dd4bf" strokeWidth={2.2} fill="url(#portfolioFill)"/>
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -216,12 +210,12 @@ export default function Dashboard({ stocks = [], prices = {}, walletBal = 100000
 
         {/* AI Copilot card */}
         <div className="ai-card">
-          <div className="ai-card-top"><BrainCircuit size={22}/><span>AI MARKET COPILOT</span></div>
+          <div className="ai-card-top"><BrainCircuit size={20}/><span>AI MARKET COPILOT</span></div>
           <h3>{ai?.summary || "Portfolio displays balanced institutional allocations across Indian large-caps."}</h3>
           <p>4-factor real-time intelligence scoring fundamentals, valuation, technical momentum, and volatility risk.</p>
           <div className="ai-metrics">
             <div className="ai-metric"><span>Confidence</span><b>{ai?.confidence ?? 84}%</b></div>
-            <div className="ai-metric"><span>Sentiment</span><b style={{ color: "#10b981" }}>{ai?.marketSentiment || "BULLISH"}</b></div>
+            <div className="ai-metric"><span>Sentiment</span><b className="accent-teal">{ai?.marketSentiment || "BULLISH"}</b></div>
             <div className="ai-metric"><span>Universe</span><b>{stocks.length > 0 ? stocks.length : 50} Stocks</b></div>
           </div>
           <Link to="/ai" className="ai-link"><Zap size={15}/> Open Full AI Lab</Link>
@@ -260,12 +254,12 @@ export default function Dashboard({ stocks = [], prices = {}, walletBal = 100000
               return (
                 <div className="ai-table-row" key={s.symbol}>
                   <div className="stock-name-cell">
-                    <div className="stock-avatar small" style={{ background: getColor(s.sector) }}>
+                    <div className="stock-avatar small" style={{ background: getSectorColor(s.sector) }}>
                       {s.symbol.slice(0, 2)}
                     </div>
                     <div><strong>{s.symbol}</strong><small>{s.companyName}</small></div>
                   </div>
-                  <div>₹{Number(price).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                  <div className="mono">₹{Number(price).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
                   <div className={up ? "positive" : "negative"}>{up ? "+" : ""}{Number(chg).toFixed(2)}%</div>
                   <div><span className={`table-score ${score >= 75 ? "score-excellent" : score >= 60 ? "score-good" : score >= 45 ? "score-medium" : "score-low"}`}>{score}</span></div>
                   <div><span className={`recommendation-badge small ${s.recommendation?.toLowerCase().includes("buy") ? "ai-buy" : s.recommendation?.toLowerCase().includes("hold") ? "ai-hold" : "ai-neutral"}`}>{s.recommendation || "BUY"}</span></div>
@@ -300,9 +294,9 @@ export default function Dashboard({ stocks = [], prices = {}, walletBal = 100000
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie data={allocData} dataKey="value" nameKey="name" innerRadius={45} outerRadius={72} paddingAngle={3}>
-                      {allocData.map((e, i) => <Cell key={i} fill={getColor(e.sector)} />)}
+                      {allocData.map((e, i) => <Cell key={i} fill={getSectorColor(e.sector, i)} />)}
                     </Pie>
-                    <Tooltip formatter={(v) => fmt(v)} contentStyle={{ background: "#0d1421", border: "1px solid #1e3a5f", borderRadius: 10 }}/>
+                    <Tooltip formatter={(v) => fmt(v)} contentStyle={{ background: "#090d14", border: "1px solid rgba(45, 212, 191, 0.35)", borderRadius: 10, color: "#f1f5f9" }}/>
                   </PieChart>
                 </ResponsiveContainer>
               </div>
