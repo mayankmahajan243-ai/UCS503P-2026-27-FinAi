@@ -2,8 +2,11 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:8081/api",
-  timeout: 10000,
+  timeout: 75000, // Allow time for Render free-tier cold start (~50s)
 });
+
+// Pre-warm sleeping backend instances (non-blocking)
+export const warmUpBackend = () => api.get("/health").catch(() => {});
 
 // ── Request interceptor: attach JWT Bearer token ─────────────────
 api.interceptors.request.use((config) => {

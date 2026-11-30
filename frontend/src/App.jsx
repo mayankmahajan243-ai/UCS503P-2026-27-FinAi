@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "./context/AuthContext";
-import { getStocks, getWallet } from "./api";
+import { getStocks, getWallet, warmUpBackend } from "./api";
 import { ToastContainer, toast } from "./components/Toast";
 import MarketTicker from "./components/MarketTicker";
 import TradeModal from "./components/TradeModal";
@@ -79,6 +79,11 @@ export default function App() {
       .then(d => setAllStocks(Array.isArray(d) ? d : (d?.data || [])))
       .catch(console.error);
   }, [isLoggedIn]);
+
+  // Pre-warm Render backend as soon as the app loads (e.g. during globe intro)
+  useEffect(() => {
+    warmUpBackend();
+  }, []);
 
   // Poll wallet every 4s so it stays fresh after trades
   useEffect(() => {

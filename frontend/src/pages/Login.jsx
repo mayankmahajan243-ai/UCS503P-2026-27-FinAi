@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { Eye, EyeOff, TrendingUp, Zap, ShieldCheck, UserPlus, LogIn } from "lucide-react";
 
@@ -12,7 +12,17 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [slowWake, setSlowWake] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!loading) {
+      setSlowWake(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlowWake(true), 3000);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   const isRegister = mode === "register";
 
@@ -56,7 +66,12 @@ export default function Login() {
         await login(cleanUser, cleanPass);
       }
     } catch (err) {
-      setError(err?.response?.data?.message || err?.message || (isRegister ? "Registration failed." : "Login failed. Please try again."));
+      const isTimeout = err?.code === "ECONNABORTED" || /timeout/i.test(err?.message || "");
+      setError(
+        isTimeout
+          ? "Cloud server is still waking up from sleep. Please click Sign In once more."
+          : err?.response?.data?.message || err?.message || (isRegister ? "Registration failed." : "Login failed. Please try again.")
+      );
     } finally {
       setLoading(false);
     }
@@ -225,7 +240,10 @@ export default function Login() {
 
             <button type="submit" className="login-btn" disabled={loading}>
               {loading ? (
-                <span className="login-spinner" />
+                <>
+                  <span className="login-spinner" />
+                  {slowWake && <span>Waking up server (~40s)...</span>}
+                </>
               ) : isRegister ? (
                 <><UserPlus size={18} /> Create Account & Start</>
               ) : (
