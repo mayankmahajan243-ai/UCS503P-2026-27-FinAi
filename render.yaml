@@ -1,7 +1,7 @@
 databases:
   - name: finsight-db
     plan: free
-    databaseName: FinSight
+    databaseName: finsight
     user: fintech
 
 services:
