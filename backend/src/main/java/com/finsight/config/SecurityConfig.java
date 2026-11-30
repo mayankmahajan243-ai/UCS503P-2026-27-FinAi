@@ -31,6 +31,7 @@ public class SecurityConfig {
                 // Public endpoints
                 .requestMatchers(
                     "/api/auth/login",
+                    "/api/auth/register",
                     "/api/health",
                     "/ws/**"
                 ).permitAll()

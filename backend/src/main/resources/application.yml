@@ -18,7 +18,7 @@ spring:
     allowed-origins: "*"
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8081}
 
 app:
   jwt:

@@ -15,7 +15,7 @@ import {
 import { getAIInsights } from "../api";
 import SectionHeader from "../components/SectionHeader";
 
-export default function AIInsights() {
+export default function AIInsights({ userId = "demo-user" }) {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -25,7 +25,7 @@ export default function AIInsights() {
             setLoading(true);
             setError("");
 
-            const result = await getAIInsights();
+            const result = await getAIInsights(userId);
             setData(result);
         } catch (err) {
             console.error("AI Insights error:", err);
@@ -37,7 +37,7 @@ export default function AIInsights() {
 
     useEffect(() => {
         loadInsights();
-    }, []);
+    }, [userId]);
 
     const stocks = data?.allStocks || data?.topStocks || [];
 

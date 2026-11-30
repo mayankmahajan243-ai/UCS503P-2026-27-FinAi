@@ -4,10 +4,10 @@ import SockJS from "sockjs-client";
 
 /**
  * Derive WebSocket URL from VITE_API_URL or fall back to localhost.
- * VITE_API_URL = "http://localhost:8080/api" → WS = "http://localhost:8080/ws"
+ * VITE_API_URL = "http://localhost:8081/api" → WS = "http://localhost:8081/ws"
  */
 function getWsUrl() {
-  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
+  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8081/api";
   // Strip trailing /api or /api/ and append /ws
   return apiUrl.replace(/\/api\/?$/, "/ws");
 }

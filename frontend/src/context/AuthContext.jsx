@@ -55,14 +55,24 @@ export function AuthProvider({ children }) {
     return () => clearTimeout(timer);
   }, [token]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const login = async (username, password) => {
-    const res = await api.post("/auth/login", { username, password });
-    if (!res.data?.success) throw new Error(res.data?.message || "Login failed");
-    const { token: tk, user: u } = res.data;
+  const applyAuthSession = (data) => {
+    const { token: tk, user: u } = data;
     localStorage.setItem("fs_token", tk);
     setToken(tk);
     setUser(u);
     return u;
+  };
+
+  const login = async (username, password) => {
+    const res = await api.post("/auth/login", { username, password });
+    if (!res.data?.success) throw new Error(res.data?.message || "Login failed");
+    return applyAuthSession(res.data);
+  };
+
+  const register = async ({ username, password, displayName, email }) => {
+    const res = await api.post("/auth/register", { username, password, displayName, email });
+    if (!res.data?.success) throw new Error(res.data?.message || "Registration failed");
+    return applyAuthSession(res.data);
   };
 
   const logout = useCallback(() => {
@@ -73,7 +83,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, logout, isLoggedIn: !!user }}>
+    <AuthContext.Provider value={{ user, token, loading, login, register, logout, isLoggedIn: !!user }}>
       {children}
     </AuthContext.Provider>
   );

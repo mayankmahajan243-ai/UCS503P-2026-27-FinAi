@@ -55,7 +55,7 @@ function buildHistory(netWorth, range = "1M") {
   return data;
 }
 
-export default function Dashboard({ stocks = [], prices = {}, walletBal = 1000000, onWalletUpdated }) {
+export default function Dashboard({ stocks = [], prices = {}, walletBal = 1000000, userId = "demo-user", onWalletUpdated }) {
   const [portfolio, setPortfolio] = useState(null);
   const [ai, setAi]               = useState(null);
   const [loading, setLoading]      = useState(true);
@@ -67,8 +67,8 @@ export default function Dashboard({ stocks = [], prices = {}, walletBal = 100000
     try {
       setLoading(true); setError(null);
       const [p, a] = await Promise.all([
-        getPortfolio("demo-user").catch(() => null),
-        getAIInsights("demo-user").catch(() => null)
+        getPortfolio(userId).catch(() => null),
+        getAIInsights(userId).catch(() => null)
       ]);
       setPortfolio(p);
       setAi(a);
@@ -79,7 +79,7 @@ export default function Dashboard({ stocks = [], prices = {}, walletBal = 100000
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [userId]);
 
   // Compute live holdings & values taking live WebSocket price into account
   const holdings = portfolio?.holdings || [];
@@ -342,7 +342,7 @@ export default function Dashboard({ stocks = [], prices = {}, walletBal = 100000
           mode={trade.mode}
           livePrice={prices[trade.stock.symbol]?.price ?? trade.stock.price}
           walletBalance={cashBalance}
-          userId="demo-user"
+          userId={userId}
           onClose={() => setTrade(null)}
           onSuccess={() => {
             setTrade(null);

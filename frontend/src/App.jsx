@@ -286,11 +286,11 @@ export default function App() {
         {/* ── ROUTES ──────────────────────────── */}
         <div className="page-content">
           <Routes>
-            <Route path="/"          element={<Dashboard stocks={allStocks} prices={prices} walletBal={walletBal} onWalletUpdated={refreshWallet} />} />
-            <Route path="/portfolio" element={<Portfolio prices={prices} walletBal={walletBal} onTradeSuccess={refreshWallet} />} />
+            <Route path="/"          element={<Dashboard stocks={allStocks} prices={prices} walletBal={walletBal} userId={userId} onWalletUpdated={refreshWallet} />} />
+            <Route path="/portfolio" element={<Portfolio prices={prices} walletBal={walletBal} userId={userId} onTradeSuccess={refreshWallet} />} />
             <Route path="/watchlist" element={<Watchlist prices={prices} allStocks={allStocks} walletBal={walletBal} userId={userId} onTradeSuccess={refreshWallet} />} />
-            <Route path="/ai"        element={<AIInsights />} />
-            <Route path="/alerts"    element={<Alerts prices={prices} allStocks={allStocks} />} />
+            <Route path="/ai"        element={<AIInsights userId={userId} />} />
+            <Route path="/alerts"    element={<Alerts prices={prices} allStocks={allStocks} userId={userId} />} />
             <Route path="/profile"   element={<Profile onWalletUpdated={refreshWallet} />} />
             <Route path="/login"     element={<Navigate to="/" replace />} />
           </Routes>

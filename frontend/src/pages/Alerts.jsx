@@ -6,7 +6,7 @@ import { Bell, BellOff, Plus, Trash2, RefreshCw, AlertTriangle, CheckCircle } fr
 
 const fmt = (v) => `₹${Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2})}`;
 
-export default function Alerts({ prices = {}, allStocks = [] }) {
+export default function Alerts({ prices = {}, allStocks = [], userId = "demo-user" }) {
   const [alerts, setAlerts]       = useState([]);
   const [loading, setLoading]     = useState(true);
   const [showForm, setShowForm]   = useState(false);
@@ -16,11 +16,11 @@ export default function Alerts({ prices = {}, allStocks = [] }) {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const data = await getAlerts("demo-user");
+      const data = await getAlerts(userId);
       setAlerts(Array.isArray(data) ? data : []);
     } catch (e) { toast(e.message, "error"); }
     finally { setLoading(false); }
-  }, []);
+  }, [userId]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -29,7 +29,7 @@ export default function Alerts({ prices = {}, allStocks = [] }) {
     if (!form.symbol || !form.targetPrice) { toast("Fill all fields", "error"); return; }
     setSubmitting(true);
     try {
-      await createAlert("demo-user", form.symbol.toUpperCase(), form.direction, Number(form.targetPrice));
+      await createAlert(userId, form.symbol.toUpperCase(), form.direction, Number(form.targetPrice));
       toast(`Alert created for ${form.symbol}`);
       setForm({ symbol: "", direction: "ABOVE", targetPrice: "" });
       setShowForm(false);

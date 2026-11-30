@@ -14,7 +14,7 @@ const SECTOR_COLORS = {
 const getColor = (sector) => SECTOR_COLORS[sector] || "#6366f1";
 const fmt = (v) => `₹${Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 
-export default function Portfolio({ prices = {}, walletBal = 1000000, onTradeSuccess }) {
+export default function Portfolio({ prices = {}, walletBal = 1000000, userId = "demo-user", onTradeSuccess }) {
   const [portfolio, setPortfolio] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,12 +24,12 @@ export default function Portfolio({ prices = {}, walletBal = 1000000, onTradeSuc
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [p, t] = await Promise.all([getPortfolio("demo-user"), getTransactions("demo-user")]);
+      const [p, t] = await Promise.all([getPortfolio(userId), getTransactions(userId)]);
       setPortfolio(p);
       setTransactions(Array.isArray(t) ? t : []);
     } catch (e) { toast(e.message || "Failed to load portfolio", "error"); }
     finally { setLoading(false); }
-  }, []);
+  }, [userId]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -212,6 +212,7 @@ export default function Portfolio({ prices = {}, walletBal = 1000000, onTradeSuc
           mode={trade.mode}
           livePrice={prices[trade.stock.symbol]?.price ?? trade.stock.price ?? trade.stock.currentPrice}
           walletBalance={walletBal}
+          userId={userId}
           onClose={() => setTrade(null)}
           onSuccess={() => { toast(`Trade executed successfully!`); load(); onTradeSuccess?.(); }}
         />

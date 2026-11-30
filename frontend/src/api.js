@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8080/api",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8081/api",
   timeout: 10000,
 });
 
@@ -72,8 +72,9 @@ export const deleteAlert  = (id) => api.delete(`/alerts/${id}`).then(r => r.data
 export const getAIInsights = (userId = "demo-user") => api.get(`/ai/insights/${userId}`).then(r => r.data);
 
 // ─── AUTH ─────────────────────────────────────────────────────────
-export const authLogin  = (username, password) => api.post("/auth/login",  { username, password }).then(r => r.data);
-export const authLogout = () => api.post("/auth/logout").then(r => r.data);
-export const authMe     = () => api.get("/auth/me").then(r => r.data);
+export const authLogin    = (username, password) => api.post("/auth/login",  { username, password }).then(r => r.data);
+export const authRegister = (payload) => api.post("/auth/register", payload).then(r => r.data);
+export const authLogout   = () => api.post("/auth/logout").then(r => r.data);
+export const authMe       = () => api.get("/auth/me").then(r => r.data);
 
 export default api;

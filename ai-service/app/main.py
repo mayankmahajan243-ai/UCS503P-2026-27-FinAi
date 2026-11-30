@@ -9,7 +9,12 @@ app = FastAPI(title="FinSight AI Service", version="2.0.0")
 # ── CORS ──────────────────────────────────────────────────────────
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8080", "http://localhost:5173", "http://localhost:5174"],
+    allow_origins=[
+        "http://localhost:8080",
+        "http://localhost:8081",
+        "http://localhost:5173",
+        "http://localhost:5174",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -182,3 +187,9 @@ def diagnostics(data: PortfolioInput):
         "risk": "high" if score < 55 else "moderate" if score < 80 else "low",
         "flags": flags or ["No major concentration issue detected."],
     }
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=9000)
