@@ -7,6 +7,16 @@ A high-performance full-stack investment intelligence platform inspired by moder
 
 ---
 
+## Live Deployment
+
+- **Live App (Vercel):** https://ucs-503-p-2026-27-fin-ai.vercel.app/
+- **Backend API (Render):** `https://finsight-backend-qi94.onrender.com/api`
+- **AI Microservice (Render):** `https://finsight-ai-wp0d.onrender.com`
+
+> *Note: Backend and AI services run on Render's free tier, so the first request after inactivity may take ~50s while instances wake up.*
+
+---
+
 ## Architecture Overview
 
 ```text
